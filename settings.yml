@@ -35,7 +35,7 @@ refresh_after_minutes:
 svg_icons:
   type: list
   list_type: compact
-  default: "book|id-card|screwdriver-wrench|up-right-from-square|book-open-reader"
+  default: "book|id-card|screwdriver-wrench|up-right-from-square|book-open-reader|photo-film|file-lines"
   description: "Icons this component uses, so Discourse includes them in the icon set."
 
 # ── Membership link ──────────────────────────────────────────────────────────

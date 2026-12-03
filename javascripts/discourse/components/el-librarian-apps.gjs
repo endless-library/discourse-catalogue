@@ -1,0 +1,61 @@
+import Component from "@glimmer/component";
+import { service } from "@ember/service";
+import icon from "discourse/helpers/d-icon";
+import { catalogueUrl } from "../lib/catalogue-store";
+import { membershipLink } from "../lib/membership";
+
+// "Librarian apps": app-style shortcuts for the Right Sidebar Blocks component.
+// Add it there as a block named el-librarian-apps.
+//
+// Only librarians see it: people who can see the Library Manager category,
+// the same test the "Library Manager" menu link uses.
+//
+// Optional block params:
+//   title            heading above the icons (default "Librarian apps")
+//   docs_url         where "Docs" goes (default /docs)
+//   memberships_url  where "Memberships" goes (default: the membership link)
+export default class ElLibrarianApps extends Component {
+  @service site;
+  @service currentUser;
+
+  get isLibrarian() {
+    const slug = settings.librarian_category_slug;
+    return !!slug && (this.site.categories || []).some((c) => c.slug === slug);
+  }
+
+  get title() {
+    return this.args.title || "Librarian apps";
+  }
+
+  get apps() {
+    const slugApp = (label, iconName, slug) =>
+      slug ? { label, icon: iconName, href: catalogueUrl(slug) } : null;
+
+    return [
+      slugApp("Manager", "screwdriver-wrench", settings.librarian_category_slug),
+      slugApp("Catalogue", "book", settings.category_slug),
+      slugApp(settings.media_label || "Media", "photo-film", settings.media_category_slug),
+      {
+        label: "Memberships",
+        icon: "id-card",
+        href: this.args.memberships_url || membershipLink(this.currentUser).href,
+      },
+      slugApp("My books", "book-open-reader", settings.my_loans_category_slug),
+      { label: "Docs", icon: "file-lines", href: this.args.docs_url || "/docs" },
+    ].filter(Boolean);
+  }
+
+  <template>
+    {{#if this.isLibrarian}}
+      <h3 class="el-apps__title">{{this.title}}</h3>
+      <nav class="el-apps" aria-label={{this.title}}>
+        {{#each this.apps as |app|}}
+          <a class="el-app" href={{app.href}}>
+            <span class="el-app__icon">{{icon app.icon}}</span>
+            <span class="el-app__label">{{app.label}}</span>
+          </a>
+        {{/each}}
+      </nav>
+    {{/if}}
+  </template>
+}

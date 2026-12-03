@@ -1457,3 +1457,83 @@ a.el-btn {
     gap: 1.5rem 1rem;
   }
 }
+
+// ── Librarian apps block (Right Sidebar Blocks: el-librarian-apps) ──────────
+.el-apps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 0.5rem;
+}
+
+.el-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  color: var(--primary);
+  font-size: var(--font-down-2);
+  line-height: 1.2;
+  text-align: center;
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    aspect-ratio: 1;
+    border: 2px solid #000;
+    border-radius: 16px;
+    background: var(--secondary);
+    color: var(--primary);
+    transition:
+      transform 0.15s ease,
+      background-color 0.15s ease,
+      color 0.15s ease,
+      box-shadow 0.15s ease;
+
+    .d-icon {
+      width: 1.3rem;
+      height: 1.3rem;
+      color: currentcolor;
+    }
+  }
+
+  &__label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--primary);
+
+    .el-app__icon {
+      background: #000;
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgb(0, 0, 0, 0.18);
+    }
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    .el-app__icon {
+      outline: 2px solid var(--tertiary);
+      outline-offset: 2px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .el-app__icon {
+    transition: none;
+  }
+
+  .el-app:hover .el-app__icon,
+  .el-app:focus-visible .el-app__icon {
+    transform: none;
+  }
+}
