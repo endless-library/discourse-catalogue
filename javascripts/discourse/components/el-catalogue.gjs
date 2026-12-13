@@ -72,15 +72,6 @@ export default class ElCatalogue extends Component {
     return settings.collections_label;
   }
 
-  // When the header shows Browse books / Browse collections, the page's own
-  // tabs are hidden on wider screens (CSS); phones keep them, because the
-  // header there only has room for a single Catalogue link.
-  get rootClass() {
-    return settings.show_header_links
-      ? "el-catalogue el-catalogue--header-nav"
-      : "el-catalogue";
-  }
-
   get isBooks() {
     return store.view !== "collections";
   }
@@ -319,7 +310,7 @@ export default class ElCatalogue extends Component {
   }
 
   <template>
-    <section class={{this.rootClass}} aria-labelledby="el-catalogue-heading">
+    <section class="el-catalogue" aria-labelledby="el-catalogue-heading">
       <h1 id="el-catalogue-heading" class="sr-only">Library catalogue</h1>
 
       <div class="el-tabs" role="tablist" aria-label="Catalogue views">

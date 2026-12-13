@@ -6,11 +6,10 @@ no iframe: Discourse downloads the catalogue JSON and renders it itself.
 
 What visitors get:
 
-- One group of header links straight after the logo: **Browse books**,
-  **Browse collections**, **Membership**, **Media** (on narrower screens the
-  first two become one *Catalogue* link). On phones they move to a second
-  header row: *Catalogue · Media · Membership*. Plus a *Library catalogue*
-  link in the menu.
+- One group of header links straight after the logo: **Catalogue**,
+  **Membership**, **Media**. On phones they move to a second header row:
+  *Catalogue · Media · Membership*. Plus a *Library catalogue* link in the
+  menu.
 - A catalogue page at `/c/catalogue` with tabs for books and collections, live
   search as you type, advanced search, covers or list view, sortable columns,
   and a detail window for each book. Clicking a tag in the detail window
@@ -141,9 +140,9 @@ here.
 |---|---|
 | `data_url` | Apps Script URL ending in `?page=catalogue-data`. |
 | `category_slug` | Category whose page shows the catalogue (default `catalogue`). |
-| `show_header_links` | Show the two links in the header. |
-| `books_label`, `collections_label` | Header link and tab wording. |
-| `mobile_label` | The single header link shown on phones (default *Catalogue*). |
+| `show_header_links` | Show the Catalogue link in the header. |
+| `books_label`, `collections_label` | Tab wording on the catalogue page. |
+| `mobile_label` | The header link's wording on every screen size (default *Catalogue*). |
 | `show_menu_link` | Add *Library catalogue* to the menu's Community section. |
 | `show_media_link`, `media_label`, `media_category_slug` | The Media link in the header group (turn off the Media gallery component's own header link). |
 | `refresh_after_minutes` | How old a visitor's saved copy can get before it is refreshed in the background. |
@@ -172,10 +171,10 @@ here.
   request.
 - `common.scss` hides the category title bar and Latest/Top buttons on that
   page (via the `body.category-catalogue` class).
-- Discourse strips unknown `?query` and `#hash` parts when navigating inside
-  the app, so the header links pass the chosen view (books or collections)
-  through shared state. A full page load of `/c/catalogue?view=collections`
-  (for example a shared link) still opens on collections.
+- Books and collections are tabs on the catalogue page. Discourse strips
+  unknown `?query` parts when navigating inside the app, but a full page load
+  of `/c/catalogue?view=collections` (for example a shared link) still opens
+  on collections.
 
 ## Files
 

@@ -77,28 +77,11 @@ body.category-#{$category_slug} {
 .el-header-links--inline {
   height: 100%;
   padding-inline: 1rem 0.5rem;
-
-  .el-header-link--narrow {
-    display: none;
-  }
 }
 
 // Reading a topic: its title takes this spot.
 .d-header:has(.extra-info-wrapper) .el-header-links--inline {
   display: none;
-}
-
-// Narrower screens: "Browse books" + "Browse collections" become one link.
-@media (max-width: 1000px) {
-  .el-header-links--inline {
-    .el-header-link--wide {
-      display: none;
-    }
-
-    .el-header-link--narrow {
-      display: inline-block;
-    }
-  }
 }
 
 // Second row, phones only
@@ -203,18 +186,6 @@ body.category-#{$category_slug} {
   &.is-active {
     color: var(--el-ink);
     border-bottom-color: var(--el-ink);
-  }
-}
-
-// The header links do the same job on wide screens (matches the 1000px
-// breakpoint above, below which the header has a single catalogue link).
-@media (min-width: 1001px) {
-  .el-catalogue--header-nav .el-tabs {
-    display: none;
-  }
-
-  .el-catalogue--header-nav {
-    padding-top: 1.5rem;
   }
 }
 

@@ -1,22 +1,20 @@
 import Component from "@glimmer/component";
-import { fn } from "@ember/helper";
 import { on } from "@ember/modifier";
 import { action } from "@ember/object";
 import { service } from "@ember/service";
 import DiscourseURL from "discourse/lib/url";
-import store, { catalogueUrl } from "../lib/catalogue-store";
+import { catalogueUrl } from "../lib/catalogue-store";
 import { membershipLink, onMembershipPage } from "../lib/membership";
 
 // The library's links in the site header, as one group.
 //
 //   @row = false  →  beside the logo (computers and tablets):
-//                    Browse books · Browse collections · Membership · Media
+//                    Catalogue · Membership · Media
 //   @row = true   →  a second header row on phones:
 //                    Catalogue · Media · Membership
 //
-// Discourse drops unknown query strings and hashes when routing, so the
-// chosen catalogue view (books / collections) is handed to the catalogue page
-// through the shared store rather than the URL.
+// The one Catalogue link opens the catalogue page, which has its own Books /
+// Collections tabs.
 export default class ElCatalogueHeaderLinks extends Component {
   @service router;
   @service currentUser;
@@ -37,27 +35,11 @@ export default class ElCatalogueHeaderLinks extends Component {
     return this.under(this.url);
   }
 
-  get booksActive() {
-    return this.onCatalogue && store.view !== "collections";
-  }
-
-  get collectionsActive() {
-    return this.onCatalogue && store.view === "collections";
-  }
-
   get showCatalogue() {
     return settings.show_header_links;
   }
 
-  get booksLabel() {
-    return settings.books_label;
-  }
-
-  get collectionsLabel() {
-    return settings.collections_label;
-  }
-
-  get mobileLabel() {
+  get catalogueLabel() {
     return settings.mobile_label;
   }
 
@@ -78,16 +60,13 @@ export default class ElCatalogueHeaderLinks extends Component {
   }
 
   @action
-  go(view, event) {
+  go(event) {
     // Let ctrl/cmd/shift/middle clicks open a new tab as normal.
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
       return;
     }
     event.preventDefault();
     event.stopPropagation();
-    if (view) {
-      store.setView(view);
-    }
     if (!this.onCatalogue) {
       DiscourseURL.routeTo(this.url);
     }
@@ -99,33 +78,12 @@ export default class ElCatalogueHeaderLinks extends Component {
       aria-label="Library"
     >
       {{#if this.showCatalogue}}
-        {{#if @row}}
-          <a
-            href={{this.url}}
-            class="el-header-link {{if this.onCatalogue 'is-active'}}"
-            aria-current={{if this.onCatalogue "page"}}
-            {{on "click" (fn this.go null)}}
-          >{{this.mobileLabel}}</a>
-        {{else}}
-          <a
-            href={{this.url}}
-            class="el-header-link el-header-link--wide {{if this.booksActive 'is-active'}}"
-            aria-current={{if this.booksActive "page"}}
-            {{on "click" (fn this.go "books")}}
-          >{{this.booksLabel}}</a>
-          <a
-            href="{{this.url}}?view=collections"
-            class="el-header-link el-header-link--wide {{if this.collectionsActive 'is-active'}}"
-            aria-current={{if this.collectionsActive "page"}}
-            {{on "click" (fn this.go "collections")}}
-          >{{this.collectionsLabel}}</a>
-          <a
-            href={{this.url}}
-            class="el-header-link el-header-link--narrow {{if this.onCatalogue 'is-active'}}"
-            aria-current={{if this.onCatalogue "page"}}
-            {{on "click" (fn this.go null)}}
-          >{{this.mobileLabel}}</a>
-        {{/if}}
+        <a
+          href={{this.url}}
+          class="el-header-link {{if this.onCatalogue 'is-active'}}"
+          aria-current={{if this.onCatalogue "page"}}
+          {{on "click" this.go}}
+        >{{this.catalogueLabel}}</a>
       {{/if}}
       {{#if @row}}
         {{#if this.media}}

@@ -8,19 +8,19 @@ category_slug:
 
 show_header_links:
   default: true
-  description: "Show the catalogue links in the site header (Browse books / Browse collections beside the logo; one link in the phones' second row). While they are shown, the page's own Books / Collections tabs only appear on phones."
+  description: "Show the Catalogue link in the site header (beside the logo, and in the phones' second row)."
 
 books_label:
   default: "Browse books"
-  description: "Label for the books header link and tab."
+  description: "Label for the books tab on the catalogue page."
 
 collections_label:
   default: "Browse collections"
-  description: "Label for the collections header link and tab."
+  description: "Label for the collections tab on the catalogue page."
 
 mobile_label:
   default: "Catalogue"
-  description: "Label of the single catalogue link in the phones' second header row (and on narrow screens beside the logo). It opens the catalogue with its books / collections tabs."
+  description: "Label of the catalogue link in the header, on every screen size. It opens the catalogue with its books / collections tabs."
 
 show_menu_link:
   default: true
