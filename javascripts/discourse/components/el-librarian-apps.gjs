@@ -12,7 +12,7 @@ import { membershipLink } from "../lib/membership";
 //
 // Optional block params:
 //   title            heading above the icons (default "Librarian apps")
-//   docs_url         where "Docs" goes (default /docs)
+//   docs_url         where "Docs" goes (default: the Library Docs wiki)
 //   memberships_url  where "Memberships" goes (default: the membership link)
 export default class ElLibrarianApps extends Component {
   @service site;
@@ -40,8 +40,12 @@ export default class ElLibrarianApps extends Component {
         icon: "id-card",
         href: this.args.memberships_url || membershipLink(this.currentUser).href,
       },
-      slugApp("My books", "book-open-reader", settings.my_loans_category_slug),
-      { label: "Docs", icon: "file-lines", href: this.args.docs_url || "/docs" },
+      { label: "Roster", icon: "far-face-smile", href: "/library-roster" },
+      {
+        label: "Docs",
+        icon: "file-lines",
+        href: this.args.docs_url || "/t/library-docs/16",
+      },
     ].filter(Boolean);
   }
 
