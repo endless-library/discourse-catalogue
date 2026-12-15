@@ -8,9 +8,9 @@ import { membershipLink, onMembershipPage } from "../lib/membership";
 
 // The library's links in the site header, as one group.
 //
-//   @row = false  →  beside the sign-up / log-in buttons (computers and
-//                    tablets): Membership only. Catalogue and Media are
-//                    items in the navigation row below the header.
+//   @row = false  →  in the header's button group, before Sign up / Log in
+//                    (computers and tablets): Membership only. Catalogue
+//                    and Media are items in the navigation row below.
 //   @row = true   →  a second header row on phones:
 //                    Catalogue · Media · Membership
 //

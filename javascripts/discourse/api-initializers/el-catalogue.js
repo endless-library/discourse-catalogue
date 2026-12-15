@@ -18,27 +18,32 @@ export default apiInitializer((api) => {
     store.setView(view);
   }
 
-  // Header links beside the logo (computers/tablets). The phones' second row
-  // is a connector: connectors/after-header.
-  if (settings.show_header_links || settings.show_membership_link || settings.show_media_link) {
-    api.renderInOutlet("before-header-panel", ElCatalogueHeaderLinks);
+  // Membership button in the header's button group, just before Sign up /
+  // Log in (or the icons, when signed in), so it always sits beside them.
+  // Phones hide it and use the second header row: connectors/after-header.
+  if (settings.show_membership_link) {
+    api.headerButtons.add("el-library-links", ElCatalogueHeaderLinks, { before: "auth" });
   }
 
   // Computers and tablets: Catalogue and Media are items of the navigation row
   // under the header (the Latest / Top / Categories row), aligned to the right
   // where the Membership button used to be. Phones keep the second header row
   // and hide these (see common.scss). That row only exists on topic-list pages.
+  // (Not named el-…: Discourse puts the name on the item as a class, and
+  // .el-catalogue is the catalogue page's own class.)
   if (settings.show_header_links) {
     api.addNavigationBarItem({
-      name: "el-catalogue",
+      name: "library-catalogue",
       displayName: settings.mobile_label,
+      title: "Browse the library catalogue",
       href: catalogueUrl(settings.category_slug),
     });
   }
   if (settings.show_media_link && settings.media_category_slug) {
     api.addNavigationBarItem({
-      name: "el-media",
+      name: "library-media",
       displayName: settings.media_label,
+      title: settings.media_label,
       href: catalogueUrl(settings.media_category_slug),
     });
   }

@@ -172,8 +172,8 @@ here.
   the catalogue category, the Library Manager on the librarians category
   and My loans on the my-loans category. Every other category renders normally. (It's a wrapper outlet,
   which only takes one connector, so both swaps live in this one component.)
-- The Membership button renders in the `before-header-panel` outlet (CSS
-  packs it against the Sign up / Log in buttons) and, on phones, a second row in the `after-header`
+- The Membership button is added to the header's button group with
+  `api.headerButtons` (before Sign up / Log in) and, on phones, a second row in the `after-header`
   connector (Discourse measures the header's height, so the page moves down
   to fit it). The row stays put while a topic's title is docked in the header (hiding
   it changed the header's height and made the header flicker).

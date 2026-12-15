@@ -25,9 +25,8 @@ body.category-#{$category_slug} {
 }
 
 // ── Header links ────────────────────────────────────────────────────────────
-// Computers and tablets: one group straight after the logo (in the
-// before-header-panel outlet, pulled up against the logo below). Phones: a
-// second header row (connectors/after-header).
+// Computers and tablets: the Membership button, in the header's button group
+// (api.headerButtons). Phones: a second header row (connectors/after-header).
 .el-header-links {
   display: flex;
   align-items: center;
@@ -55,33 +54,9 @@ body.category-#{$category_slug} {
   }
 }
 
-// Beside the logo: the logo keeps its natural size, and the links' slot takes
-// the space between it and the icons, links packed to the left.
-.d-header .contents:has(.el-header-links--inline) {
-  .home-logo-wrapper-outlet {
-    flex: 0 0 auto;
-    margin-right: 0;
-  }
-
-  .before-header-panel-outlet {
-    flex: 1 1 0;
-    min-width: 0;
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    height: 100%;
-    margin-left: 0;
-  }
-}
-
+// In the header's button group, before Sign up / Log in.
 .el-header-links--inline {
-  height: 100%;
-  padding-inline: 1rem 0.5rem;
-}
-
-// Reading a topic: its title takes this spot.
-.d-header:has(.extra-info-wrapper) .el-header-links--inline {
-  display: none;
+  margin-right: 0.5rem;
 }
 
 // Second row, phones only
@@ -1509,27 +1484,17 @@ a.el-btn {
   }
 }
 
-// ── Header: Membership beside Sign up / Log in; Catalogue and Media in the nav row ──
-// Computers and tablets. The links' slot still takes the space after the logo,
-// but its one link (Membership) is packed against the buttons on the right.
-.d-header .contents:has(.el-header-links--inline) .before-header-panel-outlet {
-  justify-content: flex-end;
-}
+// ── Header: Membership button; Catalogue and Media in the nav row ──────────
+.el-header-links--inline .el-header-link.el-header-link--membership {
+  background: var(--el-ink);
+  color: var(--el-bg);
 
-.el-header-links--inline {
-  padding-inline: 0.5rem 0.75rem;
-
-  .el-header-link.el-header-link--membership {
+  &:hover,
+  &:focus-visible,
+  &.is-active {
     background: var(--el-ink);
     color: var(--el-bg);
-
-    &:hover,
-    &:focus-visible,
-    &.is-active {
-      background: var(--el-ink);
-      color: var(--el-bg);
-      opacity: 0.85;
-    }
+    opacity: 0.85;
   }
 }
 
@@ -1549,7 +1514,7 @@ a.el-btn {
       display: none;
     }
 
-    > li.nav-item_el-catalogue {
+    > li.nav-item_library-catalogue {
       margin-left: auto;
     }
   }
@@ -1557,8 +1522,8 @@ a.el-btn {
 
 @media (max-width: 600px) {
   .navigation-container .nav-pills > li {
-    &.nav-item_el-catalogue,
-    &.nav-item_el-media {
+    &.nav-item_library-catalogue,
+    &.nav-item_library-media {
       display: none;
     }
   }
