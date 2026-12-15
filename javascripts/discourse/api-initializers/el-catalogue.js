@@ -24,6 +24,25 @@ export default apiInitializer((api) => {
     api.renderInOutlet("before-header-panel", ElCatalogueHeaderLinks);
   }
 
+  // Computers and tablets: Catalogue and Media are items of the navigation row
+  // under the header (the Latest / Top / Categories row), aligned to the right
+  // where the Membership button used to be. Phones keep the second header row
+  // and hide these (see common.scss). That row only exists on topic-list pages.
+  if (settings.show_header_links) {
+    api.addNavigationBarItem({
+      name: "el-catalogue",
+      displayName: settings.mobile_label,
+      href: catalogueUrl(settings.category_slug),
+    });
+  }
+  if (settings.show_media_link && settings.media_category_slug) {
+    api.addNavigationBarItem({
+      name: "el-media",
+      displayName: settings.media_label,
+      href: catalogueUrl(settings.media_category_slug),
+    });
+  }
+
   if (settings.show_menu_link) {
     api.addCommunitySectionLink({
       name: "library-catalogue",

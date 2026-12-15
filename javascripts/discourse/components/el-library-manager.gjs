@@ -16,9 +16,12 @@ import auth, {
   renewalsLeft,
   writeCachedBooks,
 } from "../lib/library-api";
+import ElAddBooks from "./el-add-books";
+import ElManageCatalogue from "./el-manage-catalogue";
 import ElReadingBook from "./el-reading-book";
 
-// The librarians' desk, native in Discourse: Lend · Loans · Members.
+// The librarians' desk, native in Discourse: Lend · Loans · Members ·
+// Add books · Manage catalogue.
 // Everything goes through LibraryApi.gs, which applies the same rules as the
 // Google app (loan periods, renewal limits, overdue blocks, reference-only
 // books). Access and the collection owners' tools stay in the full app.
@@ -78,6 +81,8 @@ export default class ElLibraryManager extends Component {
   @tracked expired = false;
   @tracked stage = "Opening the library…";
   @tracked booksError = null;
+  @tracked info = null; // shelves + librarians, for Add books / Manage catalogue
+  @tracked infoError = null;
   @tracked lendStage = LEND_STAGES[0];
 
   // Lend
@@ -163,6 +168,52 @@ export default class ElLibraryManager extends Component {
   @action
   retryBooks() {
     this.loadBooks();
+  }
+
+  // Which shelf belongs to whom. Only needed by Add books and Manage
+  // catalogue, so it's fetched the first time one of them is opened.
+  async loadInfo() {
+    this.infoError = null;
+    try {
+      const r = await auth.call("catalogueInfo");
+      if (!r.ok) {
+        throw new Error(r.error || "Couldn't load the shelves.");
+      }
+      this.info = r;
+    } catch (e) {
+      if (e instanceof LibraryAuthError) {
+        this.expired = true;
+      } else {
+        this.infoError = e.message || String(e);
+      }
+    }
+  }
+
+  @action
+  retryInfo() {
+    this.loadInfo();
+  }
+
+  @action
+  setInfo(info) {
+    if (info) {
+      this.info = info;
+    } else {
+      this.loadInfo();
+    }
+  }
+
+  // Something in the sheet changed: refresh the list the Lend tab searches,
+  // and the shelf counts.
+  @action
+  catalogueChanged() {
+    this.loadBooks();
+    this.loadInfo();
+  }
+
+  @action
+  sessionExpired() {
+    this.expired = true;
   }
 
   applyState(state) {
@@ -293,10 +344,21 @@ export default class ElLibraryManager extends Component {
     return this.tab === "members";
   }
 
+  get isAddBooks() {
+    return this.tab === "add";
+  }
+
+  get isManage() {
+    return this.tab === "manage";
+  }
+
   @action
   setTab(tab) {
     this.tab = tab;
     this.notice = null;
+    if ((tab === "add" || tab === "manage") && !this.info && !this.infoError) {
+      this.loadInfo();
+    }
   }
 
   @action
@@ -706,6 +768,10 @@ export default class ElLibraryManager extends Component {
           </button>
           <button type="button" role="tab" class="el-tab {{if this.isMembers 'is-active'}}"
             aria-selected={{if this.isMembers "true" "false"}} {{on "click" (fn this.setTab "members")}}>Members</button>
+          <button type="button" role="tab" class="el-tab {{if this.isAddBooks 'is-active'}}"
+            aria-selected={{if this.isAddBooks "true" "false"}} {{on "click" (fn this.setTab "add")}}>Add books</button>
+          <button type="button" role="tab" class="el-tab {{if this.isManage 'is-active'}}"
+            aria-selected={{if this.isManage "true" "false"}} {{on "click" (fn this.setTab "manage")}}>Manage catalogue</button>
         </div>
 
         {{#if this.busyLabel}}
@@ -988,6 +1054,35 @@ export default class ElLibraryManager extends Component {
               </li>
             {{/each}}
           </ul>
+        {{/if}}
+
+        {{! ── Add books · Manage catalogue ── }}
+        {{#if this.isAddBooks}}
+          {{#if this.info}}
+            <ElAddBooks @info={{this.info}} @books={{this.books}} @onChanged={{this.catalogueChanged}}
+              @onExpired={{this.sessionExpired}} />
+          {{else if this.infoError}}
+            <div class="el-state el-state--error">
+              <p>{{this.infoError}}</p>
+              <button type="button" class="el-btn" {{on "click" this.retryInfo}}>Try again</button>
+            </div>
+          {{else}}
+            <ElReadingBook @inline={{true}} @label="Looking at the shelves…" />
+          {{/if}}
+        {{/if}}
+
+        {{#if this.isManage}}
+          {{#if this.info}}
+            <ElManageCatalogue @info={{this.info}} @books={{this.books}} @loanByKey={{this.loanByKey}}
+              @onChanged={{this.catalogueChanged}} @onInfo={{this.setInfo}} @onExpired={{this.sessionExpired}} />
+          {{else if this.infoError}}
+            <div class="el-state el-state--error">
+              <p>{{this.infoError}}</p>
+              <button type="button" class="el-btn" {{on "click" this.retryInfo}}>Try again</button>
+            </div>
+          {{else}}
+            <ElReadingBook @inline={{true}} @label="Looking at the shelves…" />
+          {{/if}}
         {{/if}}
       {{/if}}
     </section>

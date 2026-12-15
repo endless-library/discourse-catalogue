@@ -6,10 +6,12 @@ no iframe: Discourse downloads the catalogue JSON and renders it itself.
 
 What visitors get:
 
-- One group of header links straight after the logo: **Catalogue**,
-  **Membership**, **Media**. On phones they move to a second header row:
-  *Catalogue · Media · Membership*. Plus a *Library catalogue* link in the
-  menu.
+- On computers and tablets, a **Membership** button in the header next to
+  Sign up / Log in, and **Catalogue** and **Media** at the right-hand end of
+  the navigation row under the header (the Latest / Top row, added with
+  `addNavigationBarItem`; that row only exists on topic-list pages). On
+  phones all three are a second header row: *Catalogue · Media · Membership*.
+  Plus a *Library catalogue* link in the menu.
 - A catalogue page at `/c/catalogue` with tabs for books and collections, live
   search as you type, advanced search, covers or list view, sortable columns,
   and a detail window for each book. Clicking a tag in the detail window
@@ -101,8 +103,16 @@ works on iPhones.
 
 **Library Manager**: Lend (find the member → find books → lend), Loans
 (return, renew, overdue) and Members (search, add, edit, *Sync from forum*).
-Access and the collection owners' tools stay in the full Google app, linked
-from the page.
+**Add books** puts books on a shelf (a tab of the library sheet) from a list of
+ISBNs, a CSV file (there's a template to download) or by searching or typing
+them in; details are looked up server-side, the list can be checked and fixed
+before anything is written, and books already in the catalogue are flagged.
+**Manage catalogue** finds a book to edit or remove (removing strikes the row
+through in the sheet; clear the strike-through and Sync to bring it back), and
+links each shelf to a librarian's forum account (kept in a *Shelf Owners*
+sheet that's created on first use; it decides which shelf *Add books* starts
+on). Access and the collection owners' tools stay in the full Google app,
+linked from the page.
 **My loans**: what the visitor has out, due dates, Renew, and their
 borrowing history.
 
@@ -140,7 +150,7 @@ here.
 |---|---|
 | `data_url` | Apps Script URL ending in `?page=catalogue-data`. |
 | `category_slug` | Category whose page shows the catalogue (default `catalogue`). |
-| `show_header_links` | Show the Catalogue link in the header. |
+| `show_header_links` | Show the Catalogue link (in the navigation row on computers, the second header row on phones). |
 | `books_label`, `collections_label` | Tab wording on the catalogue page. |
 | `mobile_label` | The header link's wording on every screen size (default *Catalogue*). |
 | `show_menu_link` | Add *Library catalogue* to the menu's Community section. |
@@ -162,8 +172,8 @@ here.
   the catalogue category, the Library Manager on the librarians category
   and My loans on the my-loans category. Every other category renders normally. (It's a wrapper outlet,
   which only takes one connector, so both swaps live in this one component.)
-- The header links render in the `before-header-panel` outlet (CSS pulls it
-  up against the logo) and, on phones, a second row in the `after-header`
+- The Membership button renders in the `before-header-panel` outlet (CSS
+  packs it against the Sign up / Log in buttons) and, on phones, a second row in the `after-header`
   connector (Discourse measures the header's height, so the page moves down
   to fit it). The row stays put while a topic's title is docked in the header (hiding
   it changed the header's height and made the header flicker).
@@ -187,8 +197,12 @@ javascripts/discourse/
   connectors/after-header/                 phones' second header row
   components/el-catalogue.gjs              the catalogue page
   components/el-book-modal.gjs             book detail window
-  components/el-catalogue-header-links.gjs header links (catalogue + membership)
-  components/el-library-manager.gjs        Library Manager (Lend · Loans · Members)
+  components/el-catalogue-header-links.gjs header links (membership; phones' row: all three)
+  components/el-library-manager.gjs        Library Manager (Lend · Loans · Members · Add books · Manage catalogue)
+  components/el-add-books.gjs              Add books (ISBNs / CSV / search / type in)
+  components/el-manage-catalogue.gjs       Manage catalogue (edit, remove, shelf owners)
+  components/el-book-fields.gjs            the book form shared by both
+  lib/book-tools.js                        CSV and ISBN helpers, field list
   components/el-my-loans.gjs               My loans
   lib/catalogue-store.js                   download + local caching, shared view state
   lib/catalogue-data.js                    search, sorting, collection matching

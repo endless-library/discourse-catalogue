@@ -8,8 +8,9 @@ import { membershipLink, onMembershipPage } from "../lib/membership";
 
 // The library's links in the site header, as one group.
 //
-//   @row = false  →  beside the logo (computers and tablets):
-//                    Catalogue · Membership · Media
+//   @row = false  →  beside the sign-up / log-in buttons (computers and
+//                    tablets): Membership only. Catalogue and Media are
+//                    items in the navigation row below the header.
 //   @row = true   →  a second header row on phones:
 //                    Catalogue · Media · Membership
 //
@@ -37,6 +38,13 @@ export default class ElCatalogueHeaderLinks extends Component {
 
   get showCatalogue() {
     return settings.show_header_links;
+  }
+
+  // Catalogue and Media sit in the navigation row under the header on
+  // computers and tablets (see the initializer), so this group only repeats
+  // them on phones.
+  get showRowCatalogue() {
+    return this.args.row && this.showCatalogue;
   }
 
   get catalogueLabel() {
@@ -77,7 +85,7 @@ export default class ElCatalogueHeaderLinks extends Component {
       class="el-header-links {{if @row 'el-header-links--row' 'el-header-links--inline'}}"
       aria-label="Library"
     >
-      {{#if this.showCatalogue}}
+      {{#if this.showRowCatalogue}}
         <a
           href={{this.url}}
           class="el-header-link {{if this.onCatalogue 'is-active'}}"
@@ -101,15 +109,6 @@ export default class ElCatalogueHeaderLinks extends Component {
           aria-current={{if this.membershipActive "page"}}
         >{{this.membership.label}}</a>
       {{/if}}
-      {{#unless @row}}
-        {{#if this.media}}
-          <a
-            href={{this.media.url}}
-            class="el-header-link {{if this.media.active 'is-active'}}"
-            aria-current={{if this.media.active "page"}}
-          >{{this.media.label}}</a>
-        {{/if}}
-      {{/unless}}
     </nav>
   </template>
 }

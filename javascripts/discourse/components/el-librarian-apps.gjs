@@ -12,7 +12,8 @@ import { membershipLink } from "../lib/membership";
 //
 // Optional block params:
 //   title            heading above the icons (default "Librarian apps")
-//   docs_url         where "Docs" goes (default: the Library Docs wiki)
+//   wiki_url         where "Wiki" goes (default: the Library Docs wiki;
+//                    docs_url still works as the old name)
 //   memberships_url  where "Memberships" goes (default: the membership link)
 export default class ElLibrarianApps extends Component {
   @service site;
@@ -42,9 +43,9 @@ export default class ElLibrarianApps extends Component {
       },
       { label: "Roster", icon: "far-face-smile", href: "/library-roster" },
       {
-        label: "Docs",
+        label: "Wiki",
         icon: "file-lines",
-        href: this.args.docs_url || "/t/library-docs/16",
+        href: this.args.wiki_url || this.args.docs_url || "/t/library-docs/16",
       },
     ].filter(Boolean);
   }

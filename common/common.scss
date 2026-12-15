@@ -1508,3 +1508,235 @@ a.el-btn {
     transform: none;
   }
 }
+
+// ── Header: Membership beside Sign up / Log in; Catalogue and Media in the nav row ──
+// Computers and tablets. The links' slot still takes the space after the logo,
+// but its one link (Membership) is packed against the buttons on the right.
+.d-header .contents:has(.el-header-links--inline) .before-header-panel-outlet {
+  justify-content: flex-end;
+}
+
+.el-header-links--inline {
+  padding-inline: 0.5rem 0.75rem;
+
+  .el-header-link.el-header-link--membership {
+    background: var(--el-ink);
+    color: var(--el-bg);
+
+    &:hover,
+    &:focus-visible,
+    &.is-active {
+      background: var(--el-ink);
+      color: var(--el-bg);
+      opacity: 0.85;
+    }
+  }
+}
+
+.el-header-links--inline:not(:has(a)) {
+  display: none;
+}
+
+// The row under the header (Latest · Top · Categories …): Catalogue and Media
+// (added by the initializer) are packed to the right, where the black
+// Membership pill used to be. The pill itself now lives in the header.
+// Phones keep their own second header row, so none of this applies there.
+@media (min-width: 601px) {
+  .navigation-container .nav-pills {
+    flex: 1 1 auto;
+
+    > li.nav-item_subscribe {
+      display: none;
+    }
+
+    > li.nav-item_el-catalogue {
+      margin-left: auto;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .navigation-container .nav-pills > li {
+    &.nav-item_el-catalogue,
+    &.nav-item_el-media {
+      display: none;
+    }
+  }
+}
+
+// ── Library Manager: Add books · Manage catalogue ───────────────────────────
+.el-tabs {
+  flex-wrap: wrap;
+  row-gap: 0.25rem;
+}
+
+.el-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.el-textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--el-ink);
+  border-radius: 0;
+  background: var(--el-bg);
+  color: var(--el-ink);
+  font: inherit;
+  resize: vertical;
+
+  &:focus {
+    outline: 2px solid var(--tertiary);
+    outline-offset: 0;
+  }
+}
+
+.el-adv__field textarea {
+  width: 100%;
+  margin: 0;
+  border-radius: 0;
+  box-sizing: border-box;
+}
+
+.el-add__shelf {
+  max-width: 28rem;
+}
+
+.el-add__panel {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+
+  .el-form {
+    margin-bottom: 0;
+  }
+}
+
+.el-add__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.el-btn--file {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+
+  &:focus-within {
+    outline: 2px solid var(--tertiary);
+    outline-offset: 2px;
+  }
+}
+
+.el-addrow {
+  flex-wrap: wrap;
+
+  &.is-blocked .el-bookrow__title {
+    color: var(--el-muted);
+  }
+
+  .el-bookrow__status.is-bad {
+    color: var(--danger);
+  }
+}
+
+.el-addrow__edit {
+  flex: 0 0 100%;
+  padding: 0.5rem 0 0.25rem;
+}
+
+.el-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0 0.5rem;
+  color: var(--el-ink);
+  font-weight: normal;
+
+  input {
+    margin: 0;
+  }
+}
+
+.el-fields {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.75rem 1rem;
+
+  .is-wide {
+    grid-column: 1 / -1;
+  }
+
+  .el-fields__more {
+    margin: 0;
+  }
+}
+
+.el-adv__field > .el-fields__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0.35rem 0 0;
+  font-size: var(--font-0);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--el-ink);
+}
+
+.el-fields__hint {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: var(--font-down-1);
+  color: var(--el-muted);
+}
+
+.el-manage__sections {
+  margin-bottom: 1rem;
+}
+
+.el-manage__shelf {
+  flex: 0 1 14rem;
+  align-self: center;
+}
+
+.el-shelfrow__owner {
+  flex: 0 1 18rem;
+  min-width: 12rem;
+}
+
+@media (max-width: 600px) {
+  .el-tabs {
+    column-gap: 1rem;
+  }
+
+  .el-tab {
+    font-size: var(--font-up-1);
+  }
+
+  .el-shelfrow {
+    flex-wrap: wrap;
+  }
+
+  .el-shelfrow__owner {
+    flex: 1 1 100%;
+  }
+
+  .el-manage__shelf {
+    flex: 1 1 100%;
+  }
+}
