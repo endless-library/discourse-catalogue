@@ -25,8 +25,8 @@ body.category-#{$category_slug} {
 }
 
 // ── Header links ────────────────────────────────────────────────────────────
-// Computers and tablets: the Membership button, in the header's button group
-// (api.headerButtons). Phones: a second header row (connectors/after-header).
+// Phones only: a second header row (connectors/after-header). Computers and
+// tablets get these links from the el-librarian-apps sidebar block.
 .el-header-links {
   display: flex;
   align-items: center;
@@ -54,21 +54,12 @@ body.category-#{$category_slug} {
   }
 }
 
-// In the header's button group, before Sign up / Log in.
-.el-header-links--inline {
-  margin-right: 0.5rem;
-}
-
 // Second row, phones only
 .el-header-row {
   display: none;
 }
 
 @media (max-width: 600px) {
-  .el-header-links--inline {
-    display: none;
-  }
-
   // The header is a fixed height; let it grow to fit the extra row.
   // (Discourse measures the header, so the page below moves down to match.)
   .d-header:has(.el-header-row) {
@@ -1484,48 +1475,12 @@ a.el-btn {
   }
 }
 
-// ── Header: Membership button; Catalogue and Media in the nav row ──────────
-.el-header-links--inline .el-header-link.el-header-link--membership {
-  background: var(--el-ink);
-  color: var(--el-bg);
-
-  &:hover,
-  &:focus-visible,
-  &.is-active {
-    background: var(--el-ink);
-    color: var(--el-bg);
-    opacity: 0.85;
-  }
-}
-
-.el-header-links--inline:not(:has(a)) {
-  display: none;
-}
-
-// The row under the header (Latest · Top · Categories …): Catalogue and Media
-// (added by the initializer) are packed to the right, where the black
-// Membership pill used to be. The pill itself now lives in the header.
-// Phones keep their own second header row, so none of this applies there.
+// ── Memberships pill in the topic-list nav row ──────────────────────────────
+// Computers and tablets: hidden; Memberships is in the el-librarian-apps
+// sidebar block. Phones keep it.
 @media (min-width: 601px) {
-  .navigation-container .nav-pills {
-    flex: 1 1 auto;
-
-    > li.nav-item_subscribe {
-      display: none;
-    }
-
-    > li.nav-item_library-catalogue {
-      margin-left: auto;
-    }
-  }
-}
-
-@media (max-width: 600px) {
-  .navigation-container .nav-pills > li {
-    &.nav-item_library-catalogue,
-    &.nav-item_library-media {
-      display: none;
-    }
+  .navigation-container .nav-pills > li.nav-item_subscribe {
+    display: none;
   }
 }
 

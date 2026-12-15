@@ -6,13 +6,9 @@ import DiscourseURL from "discourse/lib/url";
 import { catalogueUrl } from "../lib/catalogue-store";
 import { membershipLink, onMembershipPage } from "../lib/membership";
 
-// The library's links in the site header, as one group.
-//
-//   @row = false  →  in the header's button group, before Sign up / Log in
-//                    (computers and tablets): Membership only. Catalogue
-//                    and Media are items in the navigation row below.
-//   @row = true   →  a second header row on phones:
-//                    Catalogue · Media · Membership
+// The library's links as a second header row on phones:
+//   Catalogue · Media · Membership
+// (Computers and tablets get these from the el-librarian-apps sidebar block.)
 //
 // The one Catalogue link opens the catalogue page, which has its own Books /
 // Collections tabs.
@@ -38,13 +34,6 @@ export default class ElCatalogueHeaderLinks extends Component {
 
   get showCatalogue() {
     return settings.show_header_links;
-  }
-
-  // Catalogue and Media sit in the navigation row under the header on
-  // computers and tablets (see the initializer), so this group only repeats
-  // them on phones.
-  get showRowCatalogue() {
-    return this.args.row && this.showCatalogue;
   }
 
   get catalogueLabel() {
@@ -85,7 +74,7 @@ export default class ElCatalogueHeaderLinks extends Component {
       class="el-header-links {{if @row 'el-header-links--row' 'el-header-links--inline'}}"
       aria-label="Library"
     >
-      {{#if this.showRowCatalogue}}
+      {{#if this.showCatalogue}}
         <a
           href={{this.url}}
           class="el-header-link {{if this.onCatalogue 'is-active'}}"

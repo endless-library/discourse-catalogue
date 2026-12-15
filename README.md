@@ -6,12 +6,11 @@ no iframe: Discourse downloads the catalogue JSON and renders it itself.
 
 What visitors get:
 
-- On computers and tablets, a **Membership** button in the header next to
-  Sign up / Log in, and **Catalogue** and **Media** at the right-hand end of
-  the navigation row under the header (the Latest / Top row, added with
-  `addNavigationBarItem`; that row only exists on topic-list pages). On
-  phones all three are a second header row: *Catalogue · Media · Membership*.
-  Plus a *Library catalogue* link in the menu.
+- On computers and tablets, a **Library** sidebar block (Catalogue ·
+  Memberships · Media) for everyone; librarians get **Librarian apps** in its
+  place. Both are the `el-librarian-apps` block. On phones the three links are
+  a second header row instead: *Catalogue · Media · Membership*. Plus a
+  *Library catalogue* link in the menu.
 - A catalogue page at `/c/catalogue` with tabs for books and collections, live
   search as you type, advanced search, covers or list view, sortable columns,
   and a detail window for each book. Clicking a tag in the detail window
@@ -90,9 +89,9 @@ deploy key, which Discourse walks you through.)
 On phones the membership link is in the second header row, so it's always
 visible, logged in or not.
 
-The subscriptions plugin's own *Subscribe* tab in the topic list nav can be
-turned off with the site setting `discourse subscriptions extra nav
-subscribe`, since the header link replaces it.
+The subscriptions plugin's own *Subscribe* tab in the topic list nav is hidden
+on computers and tablets (the sidebar block has Memberships) and kept on
+phones.
 
 ### 4. Library Manager (librarians) and My loans (members)
 
@@ -150,11 +149,11 @@ here.
 |---|---|
 | `data_url` | Apps Script URL ending in `?page=catalogue-data`. |
 | `category_slug` | Category whose page shows the catalogue (default `catalogue`). |
-| `show_header_links` | Show the Catalogue link (in the navigation row on computers, the second header row on phones). |
+| `show_header_links` | Show the Catalogue link in the phones' header row. |
 | `books_label`, `collections_label` | Tab wording on the catalogue page. |
 | `mobile_label` | The header link's wording on every screen size (default *Catalogue*). |
 | `show_menu_link` | Add *Library catalogue* to the menu's Community section. |
-| `show_media_link`, `media_label`, `media_category_slug` | The Media link in the header group (turn off the Media gallery component's own header link). |
+| `show_media_link`, `media_label`, `media_category_slug` | The Media link in the phones' header row and the sidebar block (turn off the Media gallery component's own header link). |
 | `refresh_after_minutes` | How old a visitor's saved copy can get before it is refreshed in the background. |
 | `show_membership_link` | Membership link in the header and menu. |
 | `membership_group` | Group whose members see *My membership*. |
@@ -172,8 +171,7 @@ here.
   the catalogue category, the Library Manager on the librarians category
   and My loans on the my-loans category. Every other category renders normally. (It's a wrapper outlet,
   which only takes one connector, so both swaps live in this one component.)
-- The Membership button is added to the header's button group with
-  `api.headerButtons` (before Sign up / Log in) and, on phones, a second row in the `after-header`
+- On phones the header links are a second row in the `after-header`
   connector (Discourse measures the header's height, so the page moves down
   to fit it). The row stays put while a topic's title is docked in the header (hiding
   it changed the header's height and made the header flicker).
@@ -197,7 +195,8 @@ javascripts/discourse/
   connectors/after-header/                 phones' second header row
   components/el-catalogue.gjs              the catalogue page
   components/el-book-modal.gjs             book detail window
-  components/el-catalogue-header-links.gjs header links (membership; phones' row: all three)
+  components/el-catalogue-header-links.gjs phones' header row (Catalogue · Media · Membership)
+  components/el-librarian-apps.gjs         sidebar block: Librarian apps, or Library for everyone else
   components/el-library-manager.gjs        Library Manager (Lend · Loans · Members · Add books · Manage catalogue)
   components/el-add-books.gjs              Add books (ISBNs / CSV / search / type in)
   components/el-manage-catalogue.gjs       Manage catalogue (edit, remove, shelf owners)

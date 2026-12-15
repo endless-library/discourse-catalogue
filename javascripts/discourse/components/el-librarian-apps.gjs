@@ -4,14 +4,21 @@ import icon from "discourse/helpers/d-icon";
 import { catalogueUrl } from "../lib/catalogue-store";
 import { membershipLink } from "../lib/membership";
 
-// "Librarian apps": app-style shortcuts for the Right Sidebar Blocks component.
-// Add it there as a block named el-librarian-apps.
+// App-style shortcuts for the Right Sidebar Blocks component. Add it there as
+// a block named el-librarian-apps. It shows one of two sets:
 //
-// Only librarians see it: people who can see the Library Manager category,
-// the same test the "Library Manager" menu link uses.
+//   librarians      "Librarian apps": Manager · Catalogue · Media ·
+//                   Memberships · Roster · Wiki
+//   everyone else   "Library": Catalogue · Memberships · Media
+//
+// A librarian is someone who can see the Library Manager category, the same
+// test the "Library Manager" menu link uses. On phones the sidebar blocks are
+// shown above the topic list; the public set is hidden there (discourse-css),
+// since phones have these links in the header.
 //
 // Optional block params:
-//   title            heading above the icons (default "Librarian apps")
+//   title            librarians' heading (default "Librarian apps")
+//   public_title     everyone else's heading (default "Library")
 //   wiki_url         where "Wiki" goes (default: the Library Docs wiki;
 //                    docs_url still works as the old name)
 //   memberships_url  where "Memberships" goes (default: the membership link)
@@ -25,22 +32,33 @@ export default class ElLibrarianApps extends Component {
   }
 
   get title() {
-    return this.args.title || "Librarian apps";
+    return this.isLibrarian
+      ? this.args.title || "Librarian apps"
+      : this.args.public_title || "Library";
   }
 
   get apps() {
     const slugApp = (label, iconName, slug) =>
       slug ? { label, icon: iconName, href: catalogueUrl(slug) } : null;
+    const memberships = {
+      label: "Memberships",
+      icon: "id-card",
+      href: this.args.memberships_url || membershipLink(this.currentUser).href,
+    };
+
+    if (!this.isLibrarian) {
+      return [
+        slugApp("Catalogue", "book", settings.category_slug),
+        memberships,
+        slugApp(settings.media_label || "Media", "photo-film", settings.media_category_slug),
+      ].filter(Boolean);
+    }
 
     return [
       slugApp("Manager", "screwdriver-wrench", settings.librarian_category_slug),
       slugApp("Catalogue", "book", settings.category_slug),
       slugApp(settings.media_label || "Media", "photo-film", settings.media_category_slug),
-      {
-        label: "Memberships",
-        icon: "id-card",
-        href: this.args.memberships_url || membershipLink(this.currentUser).href,
-      },
+      memberships,
       { label: "Roster", icon: "far-face-smile", href: "/library-roster" },
       {
         label: "Wiki",
@@ -51,16 +69,14 @@ export default class ElLibrarianApps extends Component {
   }
 
   <template>
-    {{#if this.isLibrarian}}
-      <h3 class="el-apps__title">{{this.title}}</h3>
-      <nav class="el-apps" aria-label={{this.title}}>
-        {{#each this.apps as |app|}}
-          <a class="el-app" href={{app.href}}>
-            <span class="el-app__icon">{{icon app.icon}}</span>
-            <span class="el-app__label">{{app.label}}</span>
-          </a>
-        {{/each}}
-      </nav>
-    {{/if}}
+    <h3 class="el-apps__title">{{this.title}}</h3>
+    <nav class="el-apps {{unless this.isLibrarian 'el-apps--public'}}" aria-label={{this.title}}>
+      {{#each this.apps as |app|}}
+        <a class="el-app" href={{app.href}}>
+          <span class="el-app__icon">{{icon app.icon}}</span>
+          <span class="el-app__label">{{app.label}}</span>
+        </a>
+      {{/each}}
+    </nav>
   </template>
 }

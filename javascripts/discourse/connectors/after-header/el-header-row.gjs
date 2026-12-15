@@ -1,7 +1,8 @@
 import ElCatalogueHeaderLinks from "../../components/el-catalogue-header-links";
 
 // Phones: a second header row with Catalogue · Media · Membership.
-// Hidden by CSS on wider screens, where the links sit beside the logo.
+// Hidden by CSS on wider screens, where the el-librarian-apps sidebar block
+// has them.
 //
 // Always shown, including while a topic's title is docked in the header.
 // (It used to hide then, but that changed the header's height, which moved
