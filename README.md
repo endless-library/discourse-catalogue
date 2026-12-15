@@ -6,9 +6,9 @@ no iframe: Discourse downloads the catalogue JSON and renders it itself.
 
 What visitors get:
 
-- On computers and tablets, a **Library** sidebar block (Catalogue ·
-  Memberships · Media) for everyone; librarians get **Librarian apps** in its
-  place. Both are the `el-librarian-apps` block. On phones the three links are
+- On computers and tablets, a sidebar block (Catalogue ·
+  Memberships · Media, no heading) for everyone; librarians get **Librarian
+  apps** in its place. Both are the `el-librarian-apps` block. On phones the three links are
   a second header row instead: *Catalogue · Media · Membership*. Plus a
   *Library catalogue* link in the menu.
 - A catalogue page at `/c/catalogue` with tabs for books and collections, live

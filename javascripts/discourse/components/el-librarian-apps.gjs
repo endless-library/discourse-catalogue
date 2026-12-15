@@ -9,7 +9,7 @@ import { membershipLink } from "../lib/membership";
 //
 //   librarians      "Librarian apps": Manager · Catalogue · Media ·
 //                   Memberships · Roster · Wiki
-//   everyone else   "Library": Catalogue · Memberships · Media
+//   everyone else   Catalogue · Memberships · Media, with no heading
 //
 // A librarian is someone who can see the Library Manager category, the same
 // test the "Library Manager" menu link uses. On phones the sidebar blocks are
@@ -18,7 +18,7 @@ import { membershipLink } from "../lib/membership";
 //
 // Optional block params:
 //   title            librarians' heading (default "Librarian apps")
-//   public_title     everyone else's heading (default "Library")
+//   public_title     a heading for everyone else (default: none)
 //   wiki_url         where "Wiki" goes (default: the Library Docs wiki;
 //                    docs_url still works as the old name)
 //   memberships_url  where "Memberships" goes (default: the membership link)
@@ -32,9 +32,7 @@ export default class ElLibrarianApps extends Component {
   }
 
   get title() {
-    return this.isLibrarian
-      ? this.args.title || "Librarian apps"
-      : this.args.public_title || "Library";
+    return this.isLibrarian ? this.args.title || "Librarian apps" : this.args.public_title || "";
   }
 
   get apps() {
@@ -69,8 +67,8 @@ export default class ElLibrarianApps extends Component {
   }
 
   <template>
-    <h3 class="el-apps__title">{{this.title}}</h3>
-    <nav class="el-apps {{unless this.isLibrarian 'el-apps--public'}}" aria-label={{this.title}}>
+    {{#if this.title}}<h3 class="el-apps__title">{{this.title}}</h3>{{/if}}
+    <nav class="el-apps {{unless this.isLibrarian 'el-apps--public'}}" aria-label={{if this.title this.title "Library"}}>
       {{#each this.apps as |app|}}
         <a class="el-app" href={{app.href}}>
           <span class="el-app__icon">{{icon app.icon}}</span>
